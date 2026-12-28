@@ -1,6 +1,6 @@
 ---
 name: spec-kit
-description: "Build software spec-first: a written specification drives the plan, the tasks, and the code — never the other way round. Constitution → specify → clarify → plan → tasks → analyze → implement → converge, with bug and idea-assessment extensions."
+description: "Build software spec-first: a written specification drives the plan, the tasks, and the code, never the other way round. Constitution, specify, clarify, plan, tasks, analyze, implement, converge, with bug and idea-assessment extensions. Use when starting a feature or project where requirements are fuzzy, when rework keeps coming from unstated assumptions, or when a bug or idea needs assessing before code."
 ---
 
 # Spec Kit — specification-driven development
@@ -9,6 +9,14 @@ description: "Build software spec-first: a written specification drives the plan
 Code is the expression of a specification, not the source of truth. A feature starts as a vague idea, becomes a written spec (WHAT + WHY, never HOW), then a plan, then a dependency-ordered task list, then code — each step reviewed before the next begins. When requirements change, the spec changes first and the code follows. That is the whole method: specifications drive code, and code serves specifications.
 
 Use it for a new feature, a new project, or a significant change — anything where getting the intent wrong costs more than writing it down first. Do not force it onto a one-line fix, a copy-paste port, or an explicit "just do it" order; a direct minimal fix is faster there.
+
+## When NOT to use it
+- For a small, well-understood fix. A one-line bug fix needs a test, not a constitution.
+- To delay a decision the spec cannot settle. Clarify has a budget; after it, decide and write the decision down.
+- When nobody will read the spec. A spec with no reader is ceremony - shrink it until someone would.
+
+## Example
+"Add notifications" is not a spec. Specify turns it into: who gets notified, for which events, through which channel, what happens on failure, and what is explicitly out of scope. Clarify resolves the two real unknowns (email or in-app first, retry policy) before any code exists, so the plan and tasks are built on answers instead of assumptions.
 
 ## How it works (any user, any project, any stack)
 No setup beyond scaffolding (see `references/scaffolding.md`). The agent reads this skill and the references, then runs the steps below one at a time, in order, in the user's conversation — never in the terminal, never several steps at once. Each step's output is reviewed before the next step starts.

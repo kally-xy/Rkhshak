@@ -1,6 +1,6 @@
 ---
 name: skill-evolution
-description: "Improve any agent skill the way you train a neural network — epochs, learning rate, validation gates — without touching model weights. Rollout, reflect, bounded edits, gated acceptance, nightly sleep cycles."
+description: "Improve any agent skill the way you train a neural network - epochs, learning rate, validation gates - without touching model weights. Rollout, reflect, bounded edits, gated acceptance, nightly sleep cycles. Use when a skill keeps failing the same way, when a working skill should measurably improve, or before shipping a skill change you want proven better, not just different."
 ---
 
 # Skill Evolution — train skills like neural networks
@@ -9,6 +9,14 @@ description: "Improve any agent skill the way you train a neural network — epo
 Any user, any project, any skill — no ML expertise needed. A skill that keeps failing the same way, or a skill that works but should work better, is trained, not rewritten by hand. The skill document is the trainable state; the model is frozen. Every accepted change is proven better on held-out data.
 
 Based on SkillOpt by Microsoft (MIT, https://github.com/microsoft/SkillOpt) — NeurIPS 2026 Spotlight. Summarized here in our own words; the full method, code, and benchmarks live in that repo.
+
+## When NOT to use it
+- For a one-off typo or a single obvious fix. Just fix it; training needs recurring tasks and a checkable signal.
+- When there is no held-out set. Without one, every "improvement" is a guess wearing a lab coat.
+- To rewrite a skill wholesale. Bounded edits only - a full rewrite is a new skill and needs its own baseline.
+
+## Example
+A review skill keeps missing missing-authorization bugs. Baseline on 20 held-out review tasks: 11/20 caught. Epoch 1 proposes three bounded edits; the gate scores 14/20 on held-out data, so the edits ship. Epoch 2 proposes five more; held-out score stays 14/20, so the epoch is discarded - equal is rejected, because a tie means the edit added nothing.
 
 ## How a user runs it
 1. Pick the skill to improve and the tasks it must handle. Measure the baseline first — the skill's score on a held-out set, before any training.

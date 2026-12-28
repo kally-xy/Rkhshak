@@ -400,6 +400,28 @@ Scripts in `scripts/`: hooks.json (21 formulas), hookscore.py, title.py, retenti
 | `references/logging.md` | One log per stream, daily file = same list, dedupe + phone-vs-log check, weekly roll-up with trigger distance |
 | `references/reply-handling.md` | Reply jumps queue, same-day response, cancel follow-ups, move to call/demo; one reply does NOT reset the trigger |
 
+## Contributing
+
+Contributions are welcome: improve an existing skill, propose a new one, or
+fix the docs. Skills are plain Markdown, so there is no build step - if you
+can write clear instructions and prove they work, you can contribute.
+
+- Start with an issue labelled
+  [`good first issue`](https://github.com/r1shabhsharma05/Rkhshak/labels/good%20first%20issue)
+  and comment before starting so work is not duplicated.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the skill structure, quality
+  rules, and the higher bar security skills are held to.
+- Before opening a PR, run the validator (CI runs it too):
+
+  ```bash
+  python3 scripts/validate_skills.py
+  ```
+
+## Contributors
+
+Merged contributors are credited here and in release notes. Be the first:
+pick a `good first issue` above.
+
 ## Principles
 - **Complete, not partial.** Every check runs. N/A only with evidence the mechanism doesn't exist.
 - **Evidence, not claims.** A check passes only on observed behaviour (live probe or test output).

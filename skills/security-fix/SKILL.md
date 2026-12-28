@@ -47,6 +47,9 @@ Fix a security finding with the LEAST code possible. No unnecessary code, no rew
 - **Preview ≠ live.** Preview and live may have separate databases, secrets, env, and config values. Any fix that changes data, a secret, or an env/config value is not done until repeated on live — list each in the report under "Do this on your live app" with exact steps.
 - **No silent scope creep.** Fix only the approved finding. If you find another issue while fixing, report it — do not fix it unasked.
 
+## Example
+Finding: any signed-in user can read another user's invoice by changing the id in the URL (IDOR). The fix is one ownership condition on the existing query - the invoice must belong to the current user - plus a regression test that requests someone else's invoice and expects a 404. No new middleware, no auth library, no refactor. The original exploit is re-run and fails, login and the invoice page are re-tested, and the report shows the diff and both test outputs.
+
 ## What a good fix looks like
 - **Bad:** rewrites the auth middleware, adds a new validation library, touches 12 files.
 - **Good:** adds the missing ownership check (`user_id = current_user.id`) to the one query that lacked it, 3 lines, test passes, login + main feature re-tested.

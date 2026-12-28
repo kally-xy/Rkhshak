@@ -1,0 +1,17 @@
+name: Bug report
+description: A broken link, wrong instruction, validator failure, or other defect.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is broken?
+      description: File and line if you have them, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Validator output, a link that 404s, or the agent behaviour the instruction caused.

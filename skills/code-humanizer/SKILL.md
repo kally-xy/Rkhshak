@@ -1,6 +1,6 @@
 ---
 name: code-humanizer
-description: "Write code that reads like a human wrote it - remove AI tells, use human style, keep it natural."
+description: "Write and rewrite code so it reads like a human developer wrote it - remove AI tells (verbose comments, generic names, over-abstraction, defensive bloat), match the codebase style, keep prose natural. Use when writing code humans will review, cleaning up AI-generated code before a PR, or when code, comments, docs, or commit messages sound machine-written."
 ---
 
 # Code Humanizer
@@ -15,6 +15,15 @@ Use it when writing new code, and when rewriting AI-generated code so it passes 
 - Cleaning up AI-generated code before it ships.
 - Any time the code needs to look like it came from a person, not a generator.
 
+## When NOT to use it
+- To hide that AI wrote the code when someone asks directly. Style help is fine; lying about authorship is not.
+- On generated files, vendored code, or anything a formatter owns. Human style there is noise.
+- As a substitute for fixing wrong code. Readable wrong code is still wrong - fix behaviour first, style second.
+
+## Example
+Before: a function `processData(data)` with a comment `// This function processes the data and returns the result` and three defensive null checks that can never trigger.
+After: `sumInvoiceLines(invoice)` with no comment where the name already says it, one comment explaining why tax is rounded per line instead of per invoice, and the impossible checks deleted. Same behaviour, half the lines, and a reviewer reads intent instead of narration.
+
 ## How it works (any user, any project, any stack)
 No setup. No config. The agent reads this skill and the references, then writes or rewrites code in human style.
 
@@ -28,13 +37,13 @@ Works with Claude, Codex, and any agent that reads SKILL.md. The rules are writt
 4. **Check the prose.** Code has prose in it — comments, docs, commit messages, READMEs, error messages, UI copy. Run all of it against the 26 patterns in `references/prose-tells.md` (from blader/humanizer, MIT): not-X-but-Y, one-line closers, staged run-ups, forced triads, inflated claims, sales language, stock AI words, chatbot residue. Mark the tells strongest first, draft the rewrite keeping every claim, check the draft, then write the final version. If the user gives a writing sample, match its voice — the sample overrides the patterns.
 5. **Write in human style.** Follow `references/human-style.md`: comments explain WHY (only where the why isn't obvious), names are domain-specific, small pragmatic trade-offs are fine, the code has a point of view.
 6. **Read it aloud.** Read the code as if explaining it to a colleague. If it sounds like documentation, rewrite it. If a sentence in a comment sounds like a tutorial, delete it.
-6. **Verify.** The check is simple: would a senior developer accept this in review without asking whether AI wrote it? If the answer is no, find the tell and remove it. Never fake human mistakes (typos, bugs, sloppy formatting) — humans write good code, and faking errors is dishonest.
-7. **Name things human.** Run every name against `references/naming-guide.md`: domain language, booleans as questions, verbs for functions, no generic names (`data`, `result`, `temp`) in a real scope.
-8. **Refactor for readability.** If the code works but reads like a generator wrote it, restructure it with `references/refactor-readability.md`: extract intent-named functions, flatten nesting with early returns, delete dead code, replace magic numbers.
-9. **Docs voice.** READMEs and docs go through `references/readme-docs-voice.md`: what/why/how, real commands that work, no marketing fluff, honest limitations, stranger test (install + run in under 10 minutes from the README alone).
-10. **Commit messages.** Every commit message goes through `references/commit-messages.md`: lowercase, human, short, imperative — what + why, not how.
-11. **Error messages.** User-facing errors go through `references/error-messages.md`: what happened in plain words, what to do next, no codes, no jargon, no blame.
-12. **Test names.** Every test is named through `references/test-naming.md`: a sentence about behaviour, with the condition in the name, one behaviour per test.
+7. **Verify.** The check is simple: would a senior developer accept this in review without asking whether AI wrote it? If the answer is no, find the tell and remove it. Never fake human mistakes (typos, bugs, sloppy formatting) — humans write good code, and faking errors is dishonest.
+8. **Name things human.** Run every name against `references/naming-guide.md`: domain language, booleans as questions, verbs for functions, no generic names (`data`, `result`, `temp`) in a real scope.
+9. **Refactor for readability.** If the code works but reads like a generator wrote it, restructure it with `references/refactor-readability.md`: extract intent-named functions, flatten nesting with early returns, delete dead code, replace magic numbers.
+10. **Docs voice.** READMEs and docs go through `references/readme-docs-voice.md`: what/why/how, real commands that work, no marketing fluff, honest limitations, stranger test (install + run in under 10 minutes from the README alone).
+11. **Commit messages.** Every commit message goes through `references/commit-messages.md`: lowercase, human, short, imperative — what + why, not how.
+12. **Error messages.** User-facing errors go through `references/error-messages.md`: what happened in plain words, what to do next, no codes, no jargon, no blame.
+13. **Test names.** Every test is named through `references/test-naming.md`: a sentence about behaviour, with the condition in the name, one behaviour per test.
 
 ## References
 | File | What it covers |

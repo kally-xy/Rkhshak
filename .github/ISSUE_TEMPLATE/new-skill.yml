@@ -1,0 +1,31 @@
+name: New skill proposal
+description: Propose a skill that does not exist yet. Get a yes before writing it.
+title: "[new skill] "
+labels: ["new skill"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this skill solve?
+      description: The situation where an agent without this skill does the wrong thing.
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should it trigger?
+      description: Draft the frontmatter description, including the "use when" situations.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: How is it different from existing skills?
+      description: Name the closest existing skill and why this is not a duplicate of it.
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Outline
+      description: Workflow steps and any references/ files you plan to add.

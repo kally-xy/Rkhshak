@@ -1,6 +1,6 @@
 ---
 name: minimal-code
-description: "Write the least code that solves the problem - delete first, use the library, no dead code, no speculation."
+description: "Write the least code that solves the problem completely - delete first, use the library or platform, no dead code, no speculation, smallest complete change. Use when writing any feature or fix, reviewing a change that feels too big, shrinking a bloated file, or deciding whether an abstraction, dependency, config option, or endpoint earns its place."
 ---
 
 # Minimal Code
@@ -15,6 +15,14 @@ Use it when writing new code, and when shrinking existing code. The result is fe
 - Reviewing a change that feels too big.
 - Cleaning up a file that grew past what it needs.
 - Any time the question is "can this be smaller?"
+
+## When NOT to use it
+- To cut validation, error handling, security checks, or tests. Those are never the fat; they are the point.
+- To make code cryptic. Readability beats brevity - a clear name is worth a line.
+- As an excuse to skip a required part of the task. Smallest *complete* change, not smallest possible diff.
+
+## Example
+Task: "add CSV export". The ladder answers first: does it need to exist (yes, asked), already in the codebase (a table-to-rows helper exists), platform feature (the standard library writes CSV), installed dependency (none needed), one line (no), so write the minimum: reuse the rows helper, stream through the stdlib writer, one route, one test. No export framework, no format config for a second format nobody asked for.
 
 ## How it works (any user, any project, any stack)
 No setup. No config. The agent reads this skill and the references, then writes or shrinks code by the rules below.

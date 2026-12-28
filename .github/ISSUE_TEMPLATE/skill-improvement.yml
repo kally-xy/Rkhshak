@@ -1,0 +1,24 @@
+name: Skill improvement
+description: An existing skill is unclear, incomplete, wrong, or missing an example.
+title: "[improve] "
+labels: ["skill improvement"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      placeholder: e.g. seo
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What is weak or wrong?
+      description: Quote the line or name the missing piece. "Could be better" is not enough to act on.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say instead?
+      description: Your proposed wording, example, or checklist addition.

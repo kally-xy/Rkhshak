@@ -10,6 +10,13 @@ Most bad edits come from acting on a codebase the agent has not understood: the 
 
 Use it when starting work in an unfamiliar repo, before any edit to shared code, when asked what depends on something or why something exists, when choosing a free API or rebuilding a concept to learn it, or when a session produced corrections worth keeping.
 
+## When NOT to use it
+- In a codebase you already know well, for a change with no shared-code impact. Mapping has a cost; spend it where ignorance is expensive.
+- As a substitute for reading the one file you are about to edit. The graph points; your eyes confirm.
+
+## Example
+Asked to change how sessions expire, the graph shows the expiry helper has 14 callers across auth, billing, and a background job - so the change is not the one-line edit it looked like. History shows the current value was set after an incident, which the commit message names. The edit then ships with the incident constraint respected and the job's caller tested, instead of breaking both silently.
+
 ## How it works (any user, any project, any stack)
 No setup. No config. The agent reads this skill and the references, then understands before acting.
 
