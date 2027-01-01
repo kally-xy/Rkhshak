@@ -114,10 +114,14 @@ Owner: "Build a landing page for my bakery. Online orders can wait."
    it back: the menu table overflows sideways and the phone number
    is not tappable. Coder fixes both; Verifier rechecks and passes
    the build with screenshots as evidence. The phone check runs
-   next as its own step and passes, and only then does the final
-   end-to-end gate run: menu, hours, tappable number, and photos
-   checked together, start to finish. It passes, with the gate
-   report written up as evidence.
+   next as its own step and passes. Before the show step, the UI
+   goes through `design-unslop` — no vibe-coded look, the bakery's
+   own photos and type carry the page — and `security-audit`
+   checks the page before launch: no exposed keys, no form
+   collecting data it does not need. Both pass. Only then does
+   the final end-to-end gate run: menu, hours, tappable number,
+   and photos checked together, start to finish. It passes, with
+   the gate report written up as evidence.
 5. **Owner's pass.** Master shows the page plus the final gate
    report. Owner says "pass, but swap the hero photo." The swap
    is a new step, not a silent edit; nothing publishes until the
