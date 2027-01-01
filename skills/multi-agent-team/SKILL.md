@@ -106,13 +106,20 @@ Owner: "Build a landing page for my bakery. Online orders can wait."
 3. **Plan.** Planner writes four steps: copy, layout, build,
    phone check — each with an owner and a done-criteria. Team
    reviews once, plan freezes.
-4. **Execute + test gate.** Coder builds the page. Verifier opens
-   it on a small screen and sends it back: the menu table overflows
-   sideways and the phone number is not tappable. Coder fixes both;
-   Verifier rechecks and passes the step with screenshots as
-   evidence.
-5. **Owner's pass.** Master shows the page plus the phone-check
-   evidence. Owner says "pass, but swap the hero photo." The swap
+4. **Execute + test gate.** Copy goes first: Verifier checks the
+   menu and hours against the owner's list and passes the step
+   before layout starts. Layout passes its own gate the same way —
+   no step begins until the previous one is verified. Then Coder
+   builds the page. Verifier opens it on a small screen and sends
+   it back: the menu table overflows sideways and the phone number
+   is not tappable. Coder fixes both; Verifier rechecks and passes
+   the build with screenshots as evidence. The phone check runs
+   next as its own step and passes, and only then does the final
+   end-to-end gate run: menu, hours, tappable number, and photos
+   checked together, start to finish. It passes, with the gate
+   report written up as evidence.
+5. **Owner's pass.** Master shows the page plus the final gate
+   report. Owner says "pass, but swap the hero photo." The swap
    is a new step, not a silent edit; nothing publishes until the
    owner passes that version too.
 
